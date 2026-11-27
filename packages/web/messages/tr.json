@@ -765,7 +765,9 @@
     "priority_urgent": "Urgent",
     "webhookSecretLabel": "Webhook gizli gizli imza",
     "copySecret": "Gizli gizli kopya",
-    "webhookSecretHint": "Genrated otomatik olarak. X’i doğrulayınArkenBot-Bir istek aslında bizden geldiğini doğrulamak için ham vücudunun (HMAC-SHA256) başlığı."
+    "webhookSecretHint": "Genrated otomatik olarak. X’i doğrulayınArkenBot-Bir istek aslında bizden geldiğini doğrulamak için ham vücudunun (HMAC-SHA256) başlığı.",
+    "sendTranscriptDm": "Dökümü talebi açan kişiye DM ile gönder",
+    "sendTranscriptDmHint": "Kapatıldığında, talep kapandığında açan kişiye dökümün DM kopyası gönderilmez. Döküm, bir günlük kanalı yapılandırılmışsa yine de o kanala kaydedilir. Ayarlar'da sunucu genelinde DM'ler devre dışıysa bu adım da otomatik olarak atlanır."
   },
   "cannedResponsesPage": {
     "failedCreate": "Oluşturulamadı",
@@ -1187,7 +1189,11 @@
     "banNetworkThreshold": "İşaretleme eşiği",
     "banNetworkThresholdDesc": "Bir kullanıcının kaç başka sunucuda yasaklı olması gerektiği (varsayılan 3).",
     "banNetworkChannel": "Uyarı kanalı",
-    "banNetworkChannelDesc": "Uyarıların gönderileceği yer (yoksa log kanalın)."
+    "banNetworkChannelDesc": "Uyarıların gönderileceği yer (yoksa log kanalın).",
+    "dmSettingsTitle": "DM Bildirimleri",
+    "dmSettingsDesc": "Botun üyelerinize doğrudan mesaj gönderip gönderemeyeceğini kontrol edin.",
+    "dmSettingsEnabled": "Doğrudan mesajlara izin ver",
+    "dmSettingsEnabledDesc": "Kapatıldığında bot bu sunucudaki hiçbir üyeye asla DM göndermez — moderasyon bildirimleri, modmail, doğrulama talimatları, talep (ticket) dökümleri veya karşılama DM'leri dahil. DM ile gönderilecek her şey sessizce atlanır; başka bir yere yönlendirilmez."
   },
   "suggestionsPage": {
     "saved": "Öneri ayarları kaydedildi!",

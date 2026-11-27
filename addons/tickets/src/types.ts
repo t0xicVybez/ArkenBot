@@ -216,4 +216,6 @@ export interface GuildTicketConfig {
   requiredOpenRoleId?: string;
 
   weeklyDigestChannelId?: string;
+
+  sendTranscriptDm?: boolean;
 }

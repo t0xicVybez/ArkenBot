@@ -765,7 +765,9 @@
     "priority_urgent": "緊急事態",
     "webhookSecretLabel": "Webhook 署名 秘密",
     "copySecret": "秘密のコピー",
-    "webhookSecretHint": "自動的に生成される。 X の検証ArkenBot-署名ヘッダー(生体のHMAC-SHA256)は、実際に私たちから来たリクエストを確認する。"
+    "webhookSecretHint": "自動的に生成される。 X の検証ArkenBot-署名ヘッダー(生体のHMAC-SHA256)は、実際に私たちから来たリクエストを確認する。",
+    "sendTranscriptDm": "文字起こしを作成者にDMで送信する",
+    "sendTranscriptDmHint": "オフにすると、チケットが閉じられたときに作成者へ文字起こしのDMコピーが送られません。ログチャンネルが設定されている場合、文字起こしはそこには保存されます。設定でサーバー全体のDMが無効になっている場合も、この処理は自動的にスキップされます。"
   },
   "cannedResponsesPage": {
     "failedCreate": "作成に失敗しました",
@@ -1187,7 +1189,11 @@
     "banNetworkThreshold": "通知のしきい値",
     "banNetworkThresholdDesc": "通知前に必要な、他サーバーでのBAN数（既定3）。",
     "banNetworkChannel": "通知チャンネル",
-    "banNetworkChannelDesc": "通知の投稿先（未設定ならログチャンネル）。"
+    "banNetworkChannelDesc": "通知の投稿先（未設定ならログチャンネル）。",
+    "dmSettingsTitle": "DM通知",
+    "dmSettingsDesc": "ボットがメンバーに直接メッセージを送れるかどうかを設定します。",
+    "dmSettingsEnabled": "ダイレクトメッセージを許可する",
+    "dmSettingsEnabledDesc": "オフにすると、このサーバーのメンバーにボットが一切DMを送らなくなります。モデレーション通知、モッドメール、認証案内、チケットの文字起こし、ウェルカムDMも含まれます。DMで送られるはずだった内容は静かにスキップされ、他の場所に転送されることもありません。"
   },
   "suggestionsPage": {
     "saved": "提案の設定を保存しました！",

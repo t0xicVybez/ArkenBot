@@ -14,6 +14,7 @@ import { prisma } from '../../database.js';
 import { COLORS } from '@arkenbot/shared';
 import { swallow } from '../../logger.js';
 import { t, resolveUserLocale } from '../../i18n/index.js';
+import { sendUserDM } from '../../utils/dm.js';
 
 export class AppealsModule {
 
@@ -107,7 +108,7 @@ export class AppealsModule {
       const embed = new EmbedBuilder().setColor(approved ? COLORS.SUCCESS : COLORS.ERROR)
         .setTitle(t(approved ? 'appeals.approvedTitle' : 'appeals.deniedTitle', userLoc, { server: guild.name }))
         .setDescription(t(approved ? 'appeals.approvedDesc' : 'appeals.deniedDesc', userLoc, { server: guild.name }));
-      await user.send({ embeds: [embed] }).catch(swallow);
+      await sendUserDM(guild.id, user, { embeds: [embed] }).catch(swallow);
     }
     return reversalNote;
   }

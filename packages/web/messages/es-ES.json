@@ -765,7 +765,9 @@
     "priority_urgent": "Urgente",
     "copySecret": "Copia secreto",
     "webhookSecretLabel": "Webhook firmando secreto",
-    "webhookSecretHint": "Generado automáticamente. Verificar el X-ArkenBot-Encabezamiento de firmas (HMAC-SHA256 de la materia prima) para confirmar que una solicitud vino de nosotros."
+    "webhookSecretHint": "Generado automáticamente. Verificar el X-ArkenBot-Encabezamiento de firmas (HMAC-SHA256 de la materia prima) para confirmar que una solicitud vino de nosotros.",
+    "sendTranscriptDm": "Enviar la transcripción por MD al autor del ticket",
+    "sendTranscriptDmHint": "Si está desactivado, el autor del ticket no recibirá una copia de la transcripción por MD cuando se cierre su ticket. La transcripción seguirá guardándose en el canal de registro si hay uno configurado. Esto también se omite automáticamente si los MD están desactivados para todo el servidor en Ajustes."
   },
   "cannedResponsesPage": {
     "failedCreate": "No se pudo crear",
@@ -1187,7 +1189,11 @@
     "banNetworkThreshold": "Umbral de alerta",
     "banNetworkThresholdDesc": "Cuántos otros servidores deben haber baneado al usuario antes de alertar (predet. 3).",
     "banNetworkChannel": "Canal de alertas",
-    "banNetworkChannelDesc": "Dónde se publican las alertas (usa tu canal de registro si no se indica)."
+    "banNetworkChannelDesc": "Dónde se publican las alertas (usa tu canal de registro si no se indica).",
+    "dmSettingsTitle": "Notificaciones por MD",
+    "dmSettingsDesc": "Controla si el bot puede enviar mensajes directos a tus miembros.",
+    "dmSettingsEnabled": "Permitir mensajes directos",
+    "dmSettingsEnabledDesc": "Si está desactivado, el bot nunca enviará MD a ningún miembro de este servidor: ni avisos de moderación, ni modmail, ni instrucciones de verificación, ni transcripciones de tickets, ni mensajes de bienvenida. Todo lo que se habría enviado por MD simplemente se omite; no se redirige a ningún otro lugar."
   },
   "suggestionsPage": {
     "saved": "¡Ajustes de sugerencias guardados!",

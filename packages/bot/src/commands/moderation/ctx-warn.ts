@@ -22,6 +22,7 @@ import { getNextCaseNumber, getGuildSettings } from '../../utils/settings.js';
 import { LoggingModule } from '../../modules/logging/LoggingModule.js';
 
 import { swallow } from '../../logger.js';
+import { sendUserDM } from '../../utils/dm.js';
 /** Right-click → Apps → Warn: the context-menu version of /warn. */
 const command: BotCommand = {
   data: new ContextMenuCommandBuilder()
@@ -114,7 +115,7 @@ const command: BotCommand = {
       where: { guildId: guild.id, userId: targetUser.id, active: true },
     });
 
-    await targetUser.send({
+    await sendUserDM(guild.id, targetUser, {
       embeds: [moderationEmbed({
         action: t('cmd.ctxWarn.dmAction', loc, { guild: guild.name }),
         user: targetUser.tag,

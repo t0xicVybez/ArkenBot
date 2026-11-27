@@ -9,6 +9,7 @@ import { prisma } from '../../database.js';
 import { formatTemplate } from '@arkenbot/shared';
 import { swallow} from '../../logger.js';
 import { t, resolveUserLocale } from '../../i18n/index.js';
+import { sendUserDM } from '../../utils/dm.js';
 
 export class WelcomeModule {
   static async handleJoin(guild: Guild, member: GuildMember): Promise<void> {
@@ -63,7 +64,7 @@ export class WelcomeModule {
 
     if (config.welcomeDMEnabled && config.welcomeDMMessage) {
       const dmMessage = formatTemplate(config.welcomeDMMessage, variables);
-      await member.user.send({ content: dmMessage }).catch(swallow);
+      await sendUserDM(guild.id, member.user, { content: dmMessage }).catch(swallow);
     }
 
     const settings = await prisma.guildSettings.findUnique({ where: { guildId: guild.id } });

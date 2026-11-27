@@ -765,7 +765,9 @@
     "priority_urgent": "Penting",
     "webhookSecretLabel": "Rahasia penandatanganan webhook",
     "copySecret": "Salin rahasia",
-    "webhookSecretHint": "Dihasilkan secara otomatis. Verifikasi X-ArkenBot-Signature header (HMAC-SHA256 dari tubuh mentah) untuk mengkonfirmasi permintaan benar-benar datang dari kami."
+    "webhookSecretHint": "Dihasilkan secara otomatis. Verifikasi X-ArkenBot-Signature header (HMAC-SHA256 dari tubuh mentah) untuk mengkonfirmasi permintaan benar-benar datang dari kami.",
+    "sendTranscriptDm": "Kirim transkrip melalui DM ke pembuka tiket",
+    "sendTranscriptDmHint": "Jika dimatikan, pembuka tiket tidak akan menerima salinan transkrip melalui DM saat tiketnya ditutup. Transkrip tetap disimpan ke kanal log jika sudah dikonfigurasi. Ini juga otomatis dilewati jika DM dimatikan untuk seluruh server di Pengaturan."
   },
   "cannedResponsesPage": {
     "failedCreate": "Gagal membuat",
@@ -1187,7 +1189,11 @@
     "banNetworkThreshold": "Ambang penandaan",
     "banNetworkThresholdDesc": "Berapa banyak server lain yang harus memblokir pengguna sebelum ditandai (bawaan 3).",
     "banNetworkChannel": "Kanal peringatan",
-    "banNetworkChannelDesc": "Tempat peringatan dikirim (jika kosong, memakai kanal log)."
+    "banNetworkChannelDesc": "Tempat peringatan dikirim (jika kosong, memakai kanal log).",
+    "dmSettingsTitle": "Notifikasi DM",
+    "dmSettingsDesc": "Atur apakah bot dapat mengirim pesan langsung ke anggota Anda.",
+    "dmSettingsEnabled": "Izinkan pesan langsung",
+    "dmSettingsEnabledDesc": "Jika dimatikan, bot tidak akan pernah mengirim DM ke anggota server ini — tidak ada notifikasi moderasi, modmail, instruksi verifikasi, transkrip tiket, atau DM sambutan. Semua yang seharusnya dikirim melalui DM akan dilewati begitu saja; tidak dialihkan ke tempat lain."
   },
   "suggestionsPage": {
     "saved": "Pengaturan saran disimpan!",

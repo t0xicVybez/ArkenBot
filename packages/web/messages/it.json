@@ -765,7 +765,9 @@
     "priority_urgent": "Urgente",
     "webhookSecretLabel": "Webhook firma segreto",
     "copySecret": "Copia segreto",
-    "webhookSecretHint": "Generato automaticamente. Verificare la X-ArkenBot-Intestazione della signatura (HMAC-SHA256 del corpo grezzo) per confermare una richiesta effettivamente venuto da noi."
+    "webhookSecretHint": "Generato automaticamente. Verificare la X-ArkenBot-Intestazione della signatura (HMAC-SHA256 del corpo grezzo) per confermare una richiesta effettivamente venuto da noi.",
+    "sendTranscriptDm": "Invia la trascrizione in DM all'autore del ticket",
+    "sendTranscriptDmHint": "Se disattivato, l'autore del ticket non riceverà una copia della trascrizione in DM alla chiusura del ticket. La trascrizione viene comunque salvata nel canale di log, se configurato. Questo passaggio viene saltato automaticamente anche se i DM sono disattivati per tutto il server nelle Impostazioni."
   },
   "cannedResponsesPage": {
     "failedCreate": "Creazione non riuscita",
@@ -1187,7 +1189,11 @@
     "banNetworkThreshold": "Soglia di segnalazione",
     "banNetworkThresholdDesc": "Quanti altri server devono aver bannato l’utente prima di segnalarlo (pred. 3).",
     "banNetworkChannel": "Canale avvisi",
-    "banNetworkChannelDesc": "Dove vengono pubblicati gli avvisi (altrimenti il tuo canale log)."
+    "banNetworkChannelDesc": "Dove vengono pubblicati gli avvisi (altrimenti il tuo canale log).",
+    "dmSettingsTitle": "Notifiche DM",
+    "dmSettingsDesc": "Controlla se il bot può inviare messaggi diretti ai tuoi membri.",
+    "dmSettingsEnabled": "Consenti messaggi diretti",
+    "dmSettingsEnabledDesc": "Se disattivato, il bot non invierà mai DM a un membro di questo server: niente avvisi di moderazione, modmail, istruzioni di verifica, trascrizioni dei ticket o DM di benvenuto. Tutto ciò che sarebbe stato inviato in DM viene semplicemente ignorato, senza essere reindirizzato altrove."
   },
   "suggestionsPage": {
     "saved": "Impostazioni dei suggerimenti salvate!",

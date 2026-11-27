@@ -28,6 +28,7 @@ import {
 } from '../utils/embeds.js';
 import { archiveTicketChannel, restoreTicketChannel } from '../utils/channel.js';
 import { generateTranscriptHtml } from '../utils/transcript.js';
+import { isUserDmsEnabled } from '../utils/db.js';
 import { fireWebhook } from '../utils/webhook.js';
 import { sendClaimBrief } from './triage.js';
 
@@ -167,7 +168,7 @@ export async function closeTicket(
   const messages = await getMessages(ctx.storage, ticket.channelId);
   const resolvedLogChannelId = panel?.logChannelId ?? config.transcriptChannelId;
 
-  if (panel) {
+  if (panel && config.sendTranscriptDm !== false && (await isUserDmsEnabled(guildId))) {
     try {
       const user = await ctx.client.users.fetch(ticket.userId);
       const userHtml = generateTranscriptHtml(ticket, panel, messages, ownerT, false);

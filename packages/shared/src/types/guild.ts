@@ -43,6 +43,7 @@ export interface GuildSettings {
 
   permissionAlertsEnabled?: boolean;
   permissionAlertRoleId?: string;
+  userDmsEnabled?: boolean;
   appealsEnabled?: boolean;
   appealChannelId?: string | null;
   banNetworkEnabled?: boolean;

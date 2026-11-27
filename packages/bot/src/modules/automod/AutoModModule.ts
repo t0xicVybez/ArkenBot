@@ -20,6 +20,7 @@ import { AppealsModule } from '../moderation/AppealsModule.js';
 import { AiModerationModule } from './AiModerationModule.js';
 import { t, resolveUserLocale } from '../../i18n/index.js';
 import { getGuildSettings } from '../../utils/settings.js';
+import { sendUserDM } from '../../utils/dm.js';
 
 const FILTER_VIOLATION_KEY = (guildId: string, userId: string) =>
   `automod:filter:${guildId}:${userId}`;
@@ -293,7 +294,7 @@ export class AutoModModule {
         const loc = await resolveUserLocale({ user: member.user, guildId: member.guild.id, guildLocale: member.guild.preferredLocale });
 
         const appealsOn = action === 'ban' && await AppealsModule.enabled(member.guild.id);
-        await member.send({
+        await sendUserDM(member.guild.id, member, {
           embeds: [new EmbedBuilder().setColor(COLORS.ERROR)
             .setTitle(t('accountGate.dmTitle', loc, { server: member.guild.name }))
             .setDescription(t('accountGate.dm', loc, { server: member.guild.name, hours: config.minAccountAgeHours }))],

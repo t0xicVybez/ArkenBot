@@ -259,6 +259,25 @@ export default function SettingsPage() {
         </div>
       </SettingsSection>
 
+      <SettingsSection title={t('dmSettingsTitle')} description={t('dmSettingsDesc')}>
+        <label className="flex items-start gap-3 cursor-pointer">
+          <input
+            type="checkbox"
+            className="h-4 w-4 mt-1 accent-discord-blurple"
+            checked={settings.userDmsEnabled ?? true}
+            onChange={(e) => {
+              const v = e.target.checked;
+              setSettings((s) => ({ ...s, userDmsEnabled: v }));
+              handleSave({ userDmsEnabled: v });
+            }}
+          />
+          <span>
+            <span className="label mb-0!">{t('dmSettingsEnabled')}</span>
+            <span className="block text-sm text-(--text-muted)">{t('dmSettingsEnabledDesc')}</span>
+          </span>
+        </label>
+      </SettingsSection>
+
       <SettingsSection title={t('appealsTitle')} description={t('appealsDesc')}>
         <label className="flex items-start gap-3 cursor-pointer">
           <input

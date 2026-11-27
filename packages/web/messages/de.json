@@ -765,7 +765,9 @@
     "priority_urgent": "Dringend",
     "webhookSecretLabel": "Webhook unterzeichnet Geheimnis",
     "copySecret": "Kopiergeheimnis",
-    "webhookSecretHint": "Automatisch erzeugt. Überprüfen Sie die X-ArkenBot-Signature Header (HMAC-SHA256 des rohen Körpers), um eine Anfrage zu bestätigen, kam tatsächlich von uns."
+    "webhookSecretHint": "Automatisch erzeugt. Überprüfen Sie die X-ArkenBot-Signature Header (HMAC-SHA256 des rohen Körpers), um eine Anfrage zu bestätigen, kam tatsächlich von uns.",
+    "sendTranscriptDm": "Transkript per DM an den Ersteller senden",
+    "sendTranscriptDmHint": "Ist diese Option deaktiviert, erhält der Ersteller beim Schließen seines Tickets keine DM-Kopie des Transkripts. Das Transkript wird weiterhin im Log-Kanal gespeichert, falls einer konfiguriert ist. Dieser Schritt wird außerdem automatisch übersprungen, wenn Direktnachrichten serverweit in den Einstellungen deaktiviert sind."
   },
   "cannedResponsesPage": {
     "failedCreate": "Erstellen fehlgeschlagen",
@@ -1187,7 +1189,11 @@
     "banNetworkThreshold": "Melde-Schwelle",
     "banNetworkThresholdDesc": "Auf wie vielen anderen Servern ein Nutzer gebannt sein muss (Standard 3).",
     "banNetworkChannel": "Melde-Kanal",
-    "banNetworkChannelDesc": "Wo Meldungen gepostet werden (sonst dein Mod-Log/Log-Kanal)."
+    "banNetworkChannelDesc": "Wo Meldungen gepostet werden (sonst dein Mod-Log/Log-Kanal).",
+    "dmSettingsTitle": "DM-Benachrichtigungen",
+    "dmSettingsDesc": "Lege fest, ob der Bot deinen Mitgliedern direkt schreiben darf.",
+    "dmSettingsEnabled": "Direktnachrichten zulassen",
+    "dmSettingsEnabledDesc": "Ist diese Option deaktiviert, sendet der Bot niemals eine Direktnachricht an ein Mitglied dieses Servers – keine Moderationshinweise, kein Modmail, keine Verifizierungsanweisungen, keine Ticket-Transkripte und keine Willkommens-DMs. Alles, was per DM gesendet worden wäre, wird einfach übersprungen und nicht anderweitig zugestellt."
   },
   "suggestionsPage": {
     "saved": "Vorschlags-Einstellungen gespeichert!",

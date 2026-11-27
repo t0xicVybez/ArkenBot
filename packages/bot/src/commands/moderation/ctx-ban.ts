@@ -24,6 +24,7 @@ import { LoggingModule } from '../../modules/logging/LoggingModule.js';
 import { BanNetworkModule } from '../../modules/moderation/BanNetworkModule.js';
 
 import { swallow } from '../../logger.js';
+import { sendUserDM } from '../../utils/dm.js';
 /** Right-click → Apps → Ban: the context-menu version of /ban. */
 const command: BotCommand = {
   data: new ContextMenuCommandBuilder()
@@ -88,7 +89,7 @@ const command: BotCommand = {
 
     const appealsOn = await AppealsModule.enabled(guild.id);
     const targetLoc = await resolveUserLocale({ user: { id: targetUser.id }, guildId: guild.id, guildLocale: guild.preferredLocale });
-    await targetUser.send({
+    await sendUserDM(guild.id, targetUser, {
       embeds: [moderationEmbed({
         action: t('cmd.ctxBan.dmAction', loc, { guild: guild.name }),
         user: targetUser.tag,

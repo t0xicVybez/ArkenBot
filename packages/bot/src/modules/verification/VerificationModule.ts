@@ -8,6 +8,7 @@ import { type GuildMember, type ButtonInteraction, type TextChannel, type Guild,
 import { getGuildSettings } from '../../utils/settings.js';
 import { logger, swallow} from '../../logger.js';
 import { t, resolveUserLocale } from '../../i18n/index.js';
+import { sendUserDM } from '../../utils/dm.js';
 
 interface VerificationConfig {
   enabled: boolean;
@@ -34,7 +35,7 @@ export class VerificationModule {
       const channel = member.guild.channels.cache.get(config.verifyChannelId);
       const channelName = channel?.isTextBased() ? `#${(channel as TextChannel).name}` : t('verification.verifyChannelFallback', loc);
 
-      await member.send(
+      await sendUserDM(member.guild.id, member,
         t('verification.dmWelcome', loc, { server: member.guild.name, channel: channelName })
       ).catch(swallow);
     } catch (err) {

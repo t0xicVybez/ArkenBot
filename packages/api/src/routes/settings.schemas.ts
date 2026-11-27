@@ -42,6 +42,7 @@ export const GuildSettingsPatchSchema = z.object({
   memberRoleId:         z.string().nullable().optional(),
   permissionAlertsEnabled: z.boolean().optional(),
   permissionAlertRoleId:   z.string().nullable().optional(),
+  userDmsEnabled:          z.boolean().optional(),
   appealsEnabled:          z.boolean().optional(),
   appealChannelId:         z.string().nullable().optional(),
   banNetworkEnabled:       z.boolean().optional(),

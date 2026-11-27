@@ -765,7 +765,9 @@
     "priority_urgent": "Dringend",
     "webhookSecretLabel": "Webhook ondertekening geheim",
     "copySecret": "Geheim kopiëren",
-    "webhookSecretHint": "automatisch gegenereerd. Controleer de X-ArkenBot- Handtekening header (HMAC-SHA256 van het ruwe lichaam) om te bevestigen dat een verzoek daadwerkelijk van ons kwam."
+    "webhookSecretHint": "automatisch gegenereerd. Controleer de X-ArkenBot- Handtekening header (HMAC-SHA256 van het ruwe lichaam) om te bevestigen dat een verzoek daadwerkelijk van ons kwam.",
+    "sendTranscriptDm": "Stuur het transcript via DM naar de opener",
+    "sendTranscriptDmHint": "Indien uitgeschakeld, ontvangt de opener geen DM-kopie van het transcript wanneer het ticket wordt gesloten. Het transcript wordt nog steeds opgeslagen in het logkanaal, als daar een is ingesteld. Dit wordt ook automatisch overgeslagen als DM's serverbreed zijn uitgeschakeld in Instellingen."
   },
   "cannedResponsesPage": {
     "failedCreate": "Aanmaken mislukt",
@@ -1187,7 +1189,11 @@
     "banNetworkThreshold": "Meldingsdrempel",
     "banNetworkThresholdDesc": "Hoeveel andere servers een gebruiker moeten hebben verbannen (standaard 3).",
     "banNetworkChannel": "Meldingskanaal",
-    "banNetworkChannelDesc": "Waar meldingen worden geplaatst (anders je logkanaal)."
+    "banNetworkChannelDesc": "Waar meldingen worden geplaatst (anders je logkanaal).",
+    "dmSettingsTitle": "DM-meldingen",
+    "dmSettingsDesc": "Bepaal of de bot je leden rechtstreeks mag berichten.",
+    "dmSettingsEnabled": "Directe berichten toestaan",
+    "dmSettingsEnabledDesc": "Indien uitgeschakeld, stuurt de bot nooit meer een DM naar een lid van deze server — geen moderatiemeldingen, modmail, verificatie-instructies, ticket-transcripten of welkomst-DM's. Alles wat via DM verzonden zou zijn, wordt gewoon overgeslagen en niet ergens anders naartoe gestuurd."
   },
   "suggestionsPage": {
     "saved": "Suggestie-instellingen opgeslagen!",

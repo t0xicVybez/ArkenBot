@@ -23,6 +23,7 @@ import { prisma } from '../../database.js';
 import { logger, swallow } from '../../logger.js';
 import { t, resolveUserLocale } from '../../i18n/index.js';
 import { notifyActionFailure } from '../../utils/permissionAlert.js';
+import { sendUserDM } from '../../utils/dm.js';
 
 const MODMAIL_COLOR = 0x5865f2;
 
@@ -103,7 +104,7 @@ export class ModmailModule {
     if (!config?.enabled) return;
     const me = guild.members.me;
     if (!me?.permissions.has(PermissionFlagsBits.ManageChannels)) {
-      await user.send(t('modmail.cantOpen', loc, { server: guild.name })).catch(swallow);
+      await sendUserDM(guild.id, user, t('modmail.cantOpen', loc, { server: guild.name })).catch(swallow);
       return;
     }
 
@@ -137,7 +138,7 @@ export class ModmailModule {
       allowedMentions: config.staffRoleId ? { roles: [config.staffRoleId] } : { parse: [] },
     }).catch(swallow);
 
-    await user.send({ embeds: [new EmbedBuilder().setColor(MODMAIL_COLOR).setTitle(t('modmail.openedTitle', loc, { server: guild.name })).setDescription(config.greeting || t('modmail.openedDesc', loc, { server: guild.name }))] }).catch(swallow);
+    await sendUserDM(guild.id, user, { embeds: [new EmbedBuilder().setColor(MODMAIL_COLOR).setTitle(t('modmail.openedTitle', loc, { server: guild.name })).setDescription(config.greeting || t('modmail.openedDesc', loc, { server: guild.name }))] }).catch(swallow);
     const text = message?.content?.trim() ?? firstText ?? '';
     if (text || (message && message.attachments.size)) {
       await this.postUserMessage(channel as TextChannel, user, text, message ? [...message.attachments.values()].map((a) => a.url) : []);
@@ -187,7 +188,7 @@ export class ModmailModule {
     const att = [...message.attachments.values()].map((a) => a.url);
     if (att.length) embed.addFields({ name: 'Attachments', value: att.join('\n').slice(0, 1024) });
 
-    const sent = await user.send({ embeds: [embed] }).then(() => true).catch(() => false);
+    const sent = await sendUserDM(message.guild.id, user, { embeds: [embed] }).then((ok) => ok).catch(() => false);
     if (sent) await prisma.modmailThread.update({ where: { id: thread.id }, data: { lastActivity: new Date() } }).catch(swallow);
     await message.react(sent ? '✅' : '❌').catch(swallow);
   }
@@ -205,7 +206,7 @@ export class ModmailModule {
       .setDescription(content)
       .setFooter({ text: t('modmail.staffReplyFooter', loc, { server: guild.name }) })
       .setTimestamp();
-    const sent = await user.send({ embeds: [embed] }).then(() => true).catch(() => false);
+    const sent = await sendUserDM(guild.id, user, { embeds: [embed] }).then((ok) => ok).catch(() => false);
     if (sent) await prisma.modmailThread.update({ where: { id: thread.id }, data: { lastActivity: new Date() } }).catch(swallow);
     return sent;
   }
@@ -240,7 +241,7 @@ export class ModmailModule {
         );
         components.push(row);
       }
-      await user.send({ embeds: [closeEmbed], components }).catch(swallow);
+      await sendUserDM(guild.id, user, { embeds: [closeEmbed], components }).catch(swallow);
     }
 
     if (guild && config?.logChannelId && channel) {

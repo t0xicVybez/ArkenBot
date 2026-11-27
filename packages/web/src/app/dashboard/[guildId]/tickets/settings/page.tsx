@@ -49,6 +49,7 @@ interface GuildTicketConfig {
   minAccountAgeDays?: number;
   requiredOpenRoleId?: string;
   weeklyDigestChannelId?: string;
+  sendTranscriptDm?: boolean;
 }
 
 const DEFAULT_BH: BusinessHours = { enabled: false, timezone: 'UTC', openTime: '09:00', closeTime: '17:00', days: [1, 2, 3, 4, 5], pauseSla: true, awayMessage: '' };
@@ -232,6 +233,7 @@ export default function TicketSettingsPage() {
     minAccountAgeDays: 0,
     requiredOpenRoleId: '',
     weeklyDigestChannelId: '',
+    sendTranscriptDm: true,
   });
 
   const webhookSecret = (configRes?.data?.data as GuildTicketConfig | undefined)?.webhookSecret;
@@ -261,6 +263,7 @@ export default function TicketSettingsPage() {
       minAccountAgeDays: cfg.minAccountAgeDays ?? 0,
       requiredOpenRoleId: cfg.requiredOpenRoleId ?? '',
       weeklyDigestChannelId: cfg.weeklyDigestChannelId ?? '',
+      sendTranscriptDm: cfg.sendTranscriptDm ?? true,
     });
   }, [configRes]);
 
@@ -386,6 +389,9 @@ export default function TicketSettingsPage() {
         <h2 className="text-white font-semibold border-b border-(--border-subtle) pb-2">{t('lifecycle')}</h2>
         <Row label={t('nudgeBeforeClose')} hint={t('nudgeBeforeCloseHint')}>
           <input type="number" min={0} max={168} className="input w-28" value={draft.nudgeBeforeCloseHours ?? 0} onChange={(e) => set('nudgeBeforeCloseHours', Math.max(0, parseInt(e.target.value) || 0))} />
+        </Row>
+        <Row label={t('sendTranscriptDm')} hint={t('sendTranscriptDmHint')}>
+          <div className="mt-1"><Toggle enabled={draft.sendTranscriptDm ?? true} onChange={(v) => set('sendTranscriptDm', v)} /></div>
         </Row>
       </div>
 

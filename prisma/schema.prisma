@@ -135,6 +135,13 @@ model GuildSettings {
   permissionAlertsEnabled Boolean @default(true)
   permissionAlertRoleId   String?
 
+  // Hard override: when false, the bot sends NO direct messages to members in
+  // this guild at all (moderation, modmail, verification, automod, appeals,
+  // ticket transcripts, welcome DMs), regardless of any other per-feature DM
+  // opt-in. Does not cover top.gg vote-reminder DMs, which are a bot-wide,
+  // cross-guild feature with no guild to check this against.
+  userDmsEnabled Boolean @default(true)
+
   // Ban/mute appeals
   appealsEnabled  Boolean @default(false)
   appealChannelId String?

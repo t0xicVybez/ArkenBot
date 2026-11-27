@@ -765,7 +765,9 @@
     "priority_urgent": "Pilne",
     "webhookSecretLabel": "Sekret podpisywania haka internetowego",
     "copySecret": "Kopiuj sekret",
-    "webhookSecretHint": "Generowane automatycznie. Weryfikacja X-ArkenBot-Nagłówek podpisu (HMAC- SHA256 surowego ciała), aby potwierdzić wniosek rzeczywiście przyszedł od nas."
+    "webhookSecretHint": "Generowane automatycznie. Weryfikacja X-ArkenBot-Nagłówek podpisu (HMAC- SHA256 surowego ciała), aby potwierdzić wniosek rzeczywiście przyszedł od nas.",
+    "sendTranscriptDm": "Wyślij transkrypcję w wiadomości prywatnej do autora ticketu",
+    "sendTranscriptDmHint": "Gdy ta opcja jest wyłączona, autor ticketu nie otrzymuje kopii transkrypcji w wiadomości prywatnej po zamknięciu ticketu. Transkrypcja jest wciąż zapisywana na kanale logów, jeśli jest skonfigurowany. Ten krok jest również automatycznie pomijany, jeśli wiadomości prywatne są wyłączone dla całego serwera w Ustawieniach."
   },
   "cannedResponsesPage": {
     "failedCreate": "Nie udało się utworzyć",
@@ -1187,7 +1189,11 @@
     "banNetworkThreshold": "Próg oznaczenia",
     "banNetworkThresholdDesc": "Na ilu innych serwerach użytkownik musi być zbanowany (domyślnie 3).",
     "banNetworkChannel": "Kanał powiadomień",
-    "banNetworkChannelDesc": "Gdzie publikowane są powiadomienia (inaczej kanał logów)."
+    "banNetworkChannelDesc": "Gdzie publikowane są powiadomienia (inaczej kanał logów).",
+    "dmSettingsTitle": "Powiadomienia DM",
+    "dmSettingsDesc": "Określ, czy bot może wysyłać wiadomości prywatne do członków serwera.",
+    "dmSettingsEnabled": "Zezwól na wiadomości prywatne",
+    "dmSettingsEnabledDesc": "Gdy ta opcja jest wyłączona, bot nigdy nie wysyła wiadomości prywatnych do członków tego serwera — żadnych powiadomień moderacyjnych, modmaila, instrukcji weryfikacji, transkrypcji ticketów ani wiadomości powitalnych. Wszystko, co miałoby zostać wysłane w wiadomości prywatnej, jest po prostu pomijane i nie jest przekierowywane gdzie indziej."
   },
   "suggestionsPage": {
     "saved": "Zapisano ustawienia sugestii!",

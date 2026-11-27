@@ -765,7 +765,9 @@
     "priority_urgent": "Urgent",
     "webhookSecretLabel": "Webhook secret de signature",
     "copySecret": "Copier le secret",
-    "webhookSecretHint": "Généré automatiquement. Vérifiez le X-ArkenBot-En-tête de signature (HMAC-SHA256 du corps brut) pour confirmer une demande est en fait venue de nous."
+    "webhookSecretHint": "Généré automatiquement. Vérifiez le X-ArkenBot-En-tête de signature (HMAC-SHA256 du corps brut) pour confirmer une demande est en fait venue de nous.",
+    "sendTranscriptDm": "Envoyer la transcription en MP à l'auteur du ticket",
+    "sendTranscriptDmHint": "Si désactivé, l'auteur du ticket ne reçoit pas de copie de la transcription en MP lorsque son ticket est fermé. La transcription reste enregistrée dans le canal de journal si un canal est configuré. Cette étape est également ignorée automatiquement si les MP sont désactivés pour tout le serveur dans les Paramètres."
   },
   "cannedResponsesPage": {
     "failedCreate": "Échec de la création",
@@ -1187,7 +1189,11 @@
     "banNetworkThreshold": "Seuil de signalement",
     "banNetworkThresholdDesc": "Nombre d’autres serveurs devant avoir banni l’utilisateur avant signalement (déf. 3).",
     "banNetworkChannel": "Salon d’alerte",
-    "banNetworkChannelDesc": "Où les alertes sont publiées (repli sur votre salon de logs)."
+    "banNetworkChannelDesc": "Où les alertes sont publiées (repli sur votre salon de logs).",
+    "dmSettingsTitle": "Notifications par MP",
+    "dmSettingsDesc": "Contrôlez si le bot peut envoyer des messages privés à vos membres.",
+    "dmSettingsEnabled": "Autoriser les messages privés",
+    "dmSettingsEnabledDesc": "Si désactivé, le bot n'envoie plus jamais de MP à un membre de ce serveur : ni avis de modération, ni modmail, ni instructions de vérification, ni transcriptions de tickets, ni messages de bienvenue. Tout ce qui aurait dû être envoyé en MP est simplement ignoré, sans être redirigé ailleurs."
   },
   "suggestionsPage": {
     "saved": "Paramètres des suggestions enregistrés !",

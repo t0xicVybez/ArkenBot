@@ -21,6 +21,7 @@ import { resolvePanelFields } from '../utils/fields.js';
 import type { Translate } from '../utils/embeds.js';
 import { isTicketStaff } from '../utils/permissions.js';
 import { detectLanguage } from '../utils/language.js';
+import { isUserDmsEnabled } from '../utils/db.js';
 
 export async function sendClaimBrief(
   ctx: AddonContext,
@@ -81,7 +82,7 @@ export async function sendAssignmentBrief(
   const triage = await freshTriage(ctx, ticket, force);
   if (!triage) return;
   const guildName = ctx.getGuild(ticket.guildId)?.name ?? '';
-  const dmOk = await targetMember.send({
+  const dmOk = (await isUserDmsEnabled(ticket.guildId)) && await targetMember.send({
     content: t('transferBriefHeader', { num: ticket.number, guild: guildName, channel: `<#${ticket.channelId}>` }),
     embeds: [buildTriageEmbed(ticket, triage, t)],
     components: [buildTriageActions(ticket.channelId, t)],

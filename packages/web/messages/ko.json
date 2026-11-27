@@ -765,7 +765,9 @@
     "priority_urgent": "뚱 베어",
     "webhookSecretLabel": "Webhook 서명 비밀",
     "copySecret": "복사 비밀",
-    "webhookSecretHint": "자주 묻는 질문 X-를 검증ArkenBot-Signature header (원체의HMAC-SHA256) 요청을 실제로 우리에게 왔습니다."
+    "webhookSecretHint": "자주 묻는 질문 X-를 검증ArkenBot-Signature header (원체의HMAC-SHA256) 요청을 실제로 우리에게 왔습니다.",
+    "sendTranscriptDm": "기록을 작성자에게 DM으로 전송",
+    "sendTranscriptDmHint": "이 설정을 끄면 티켓이 닫힐 때 작성자에게 기록 DM 사본이 전송되지 않습니다. 로그 채널이 설정되어 있으면 기록은 그대로 저장됩니다. 설정에서 서버 전체 DM이 비활성화된 경우에도 이 과정은 자동으로 건너뛰어집니다."
   },
   "cannedResponsesPage": {
     "failedCreate": "생성하지 못했습니다",
@@ -1187,7 +1189,11 @@
     "banNetworkThreshold": "표시 기준",
     "banNetworkThresholdDesc": "표시 전 다른 서버에서 차단되어야 하는 수(기본 3).",
     "banNetworkChannel": "알림 채널",
-    "banNetworkChannelDesc": "알림이 게시되는 곳(없으면 로그 채널)."
+    "banNetworkChannelDesc": "알림이 게시되는 곳(없으면 로그 채널).",
+    "dmSettingsTitle": "DM 알림",
+    "dmSettingsDesc": "봇이 멤버에게 다이렉트 메시지를 보낼 수 있는지 설정합니다.",
+    "dmSettingsEnabled": "다이렉트 메시지 허용",
+    "dmSettingsEnabledDesc": "이 설정을 끄면 봇이 이 서버의 멤버에게 DM을 전혀 보내지 않습니다 — 모더레이션 알림, 모드메일, 인증 안내, 티켓 기록, 웰컴 DM 모두 포함됩니다. DM으로 전송되었을 내용은 조용히 건너뛰어지며 다른 곳으로 전달되지 않습니다."
   },
   "suggestionsPage": {
     "saved": "건의 설정을 저장했습니다!",

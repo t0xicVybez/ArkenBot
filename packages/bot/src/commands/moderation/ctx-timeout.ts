@@ -23,6 +23,7 @@ import { prisma } from '../../database.js';
 import { LoggingModule } from '../../modules/logging/LoggingModule.js';
 
 import { swallow } from '../../logger.js';
+import { sendUserDM } from '../../utils/dm.js';
 function parseDuration(str: string): number | null {
   const match = str.trim().match(/^(\d+)(s|m|h|d)$/i);
   if (!match) return null;
@@ -134,7 +135,7 @@ const command: BotCommand = {
     const durationLabel = durationStr.toLowerCase();
     const appealsOn = await AppealsModule.enabled(guild.id);
     const targetLoc = await resolveUserLocale({ user: { id: targetUser.id }, guildId: guild.id, guildLocale: guild.preferredLocale });
-    await targetUser.send({
+    await sendUserDM(guild.id, targetUser, {
       embeds: [moderationEmbed({
         action: t('cmd.ctxTimeout.dmAction', loc, { guild: guild.name }),
         user: targetUser.tag,

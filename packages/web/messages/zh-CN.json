@@ -765,7 +765,9 @@
     "priority_urgent": "紧急",
     "webhookSecretLabel": "Webhook 签名秘密",
     "copySecret": "复制机密",
-    "webhookSecretHint": "自动生成. 检查X -ArkenBot- 签名头(HMAC-SHA256,生体) 来确认一个请求实际上来自我们。"
+    "webhookSecretHint": "自动生成. 检查X -ArkenBot- 签名头(HMAC-SHA256,生体) 来确认一个请求实际上来自我们。",
+    "sendTranscriptDm": "将工单记录通过私信发送给开单人",
+    "sendTranscriptDmHint": "关闭后，工单关闭时开单人将不会收到工单记录的私信副本。如果配置了日志频道，记录仍会保存到该频道。如果在“设置”中已对整个服务器禁用私信，此项也会自动跳过。"
   },
   "cannedResponsesPage": {
     "failedCreate": "创建失败",
@@ -1187,7 +1189,11 @@
     "banNetworkThreshold": "标记阈值",
     "banNetworkThresholdDesc": "标记前该用户需在多少个其他服务器被封禁（默认 3）。",
     "banNetworkChannel": "提醒频道",
-    "banNetworkChannelDesc": "提醒发布的位置（未设置则用日志频道）。"
+    "banNetworkChannelDesc": "提醒发布的位置（未设置则用日志频道）。",
+    "dmSettingsTitle": "私信通知",
+    "dmSettingsDesc": "控制机器人是否可以直接向成员发送消息。",
+    "dmSettingsEnabled": "允许私信",
+    "dmSettingsEnabledDesc": "关闭后，机器人将不再向此服务器的任何成员发送私信——包括管理通知、Modmail、验证说明、工单记录或欢迎私信。原本要通过私信发送的内容会被直接跳过，不会转发到其他地方。"
   },
   "suggestionsPage": {
     "saved": "建议设置已保存！",

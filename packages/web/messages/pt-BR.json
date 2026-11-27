@@ -765,7 +765,9 @@
     "priority_urgent": "Urgente.",
     "webhookSecretLabel": "Webhook assinando segredo",
     "copySecret": "Copiar segredo",
-    "webhookSecretHint": "Gerado automaticamente. Verifique o X...ArkenBot- Cabeçalho de assinatura (HMAC-SHA256 do corpo cru) para confirmar um pedido realmente veio de nós."
+    "webhookSecretHint": "Gerado automaticamente. Verifique o X...ArkenBot- Cabeçalho de assinatura (HMAC-SHA256 do corpo cru) para confirmar um pedido realmente veio de nós.",
+    "sendTranscriptDm": "Enviar a transcrição por DM ao autor do ticket",
+    "sendTranscriptDmHint": "Quando desativado, o autor do ticket não recebe uma cópia da transcrição por DM quando o ticket é encerrado. A transcrição ainda é salva no canal de log, se houver um configurado. Isso também é ignorado automaticamente se as DMs estiverem desativadas para todo o servidor em Configurações."
   },
   "cannedResponsesPage": {
     "failedCreate": "Falha ao criar",
@@ -1187,7 +1189,11 @@
     "banNetworkThreshold": "Limite de sinalização",
     "banNetworkThresholdDesc": "Quantos outros servidores devem ter banido o usuário antes de sinalizar (padrão 3).",
     "banNetworkChannel": "Canal de alertas",
-    "banNetworkChannelDesc": "Onde os alertas são postados (usa seu canal de logs se vazio)."
+    "banNetworkChannelDesc": "Onde os alertas são postados (usa seu canal de logs se vazio).",
+    "dmSettingsTitle": "Notificações por DM",
+    "dmSettingsDesc": "Controle se o bot pode enviar mensagens diretas aos seus membros.",
+    "dmSettingsEnabled": "Permitir mensagens diretas",
+    "dmSettingsEnabledDesc": "Quando desativado, o bot nunca envia DM a nenhum membro deste servidor — nem avisos de moderação, modmail, instruções de verificação, transcrições de tickets ou DMs de boas-vindas. Tudo que seria enviado por DM é simplesmente ignorado; não é redirecionado para nenhum outro lugar."
   },
   "suggestionsPage": {
     "saved": "Configurações de sugestões salvas!",
