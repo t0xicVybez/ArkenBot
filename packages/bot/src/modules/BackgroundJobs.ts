@@ -26,7 +26,7 @@ import { closePolls } from './jobs/polls.js';
 import { runStreamAlerts } from './jobs/streamAlerts.js';
 import { runLotteryDraw, runWeeklyHighlights, runWeeklyAnalytics } from './jobs/weekly.js';
 import { postTopggStats, runTopggReminders } from './jobs/topgg.js';
-import { runValorantSync, runVoiceXp, beatHeartbeat, runGuildPurgeSweep } from './jobs/system.js';
+import { runVoiceXp, beatHeartbeat, runGuildPurgeSweep } from './jobs/system.js';
 
 export class BackgroundJobs {
   private client: BotClient;
@@ -44,8 +44,6 @@ export class BackgroundJobs {
 
     void checkBirthdays(c);
     setTimeout(() => this.timers.push(setInterval(() => void checkBirthdays(c), 60 * 60 * 1000)), jitter());
-
-    setTimeout(() => this.timers.push(setInterval(() => void runValorantSync(c), 10 * 60 * 1000)), jitter());
 
     void PromotionModule.refresh();
     setTimeout(() => this.timers.push(setInterval(() => void PromotionModule.reconcile(c), 5 * 60 * 1000)), jitter());

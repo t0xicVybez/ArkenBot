@@ -1,24 +1,14 @@
 
 /**
- * Assorted system-level background jobs: syncing Valorant ranks, awarding XP to
- * people sitting in voice, writing a heartbeat so health checks know the bot is
- * alive, and purging data for guilds that left past their grace period.
+ * Assorted system-level background jobs: awarding XP to people sitting in
+ * voice, writing a heartbeat so health checks know the bot is alive, and
+ * purging data for guilds that left past their grace period.
  */
 import { prisma } from '../../database.js';
 import { logger } from '../../logger.js';
-import { ValorantModule } from '../valorant/ValorantModule.js';
 import { LevelingModule } from '../leveling/LevelingModule.js';
 import type { BotClient } from '../../client.js';
 import { isLeaderShard } from '../../utils/sharding.js';
-
-export async function runValorantSync(client: BotClient): Promise<void> {
-  if (!isLeaderShard(client)) return;
-  try {
-    await ValorantModule.syncBatch(client, 20);
-  } catch (err) {
-    logger.warn({ err }, 'valorant sync failed');
-  }
-}
 
 export async function runVoiceXp(client: BotClient): Promise<void> {
   for (const guild of client.guilds.cache.values()) {

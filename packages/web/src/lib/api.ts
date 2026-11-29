@@ -471,12 +471,6 @@ export const adminApi = {
     api.post<{ success: boolean; data: { title: string; body: string; type: string } }>('/admin/announcements/generate', { count }),
 };
 
-export const valorantApi = {
-  getConfig: (guildId: string) => api.get(`/valorant/config/${guildId}`),
-  updateConfig: (guildId: string, data: object) => api.patch(`/valorant/config/${guildId}`, data),
-  leaderboard: (guildId: string) => api.get(`/valorant/leaderboard/${guildId}`),
-};
-
 export const promotionApi = {
   getConfig: (guildId: string) => api.get(`/promotion/${guildId}/config`),
   updateConfig: (guildId: string, data: object) => api.patch(`/promotion/${guildId}/config`, data),

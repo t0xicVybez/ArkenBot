@@ -63,17 +63,6 @@ export const config = {
 
   youtubeApiKey: optional('YOUTUBE_API_KEY', ''),
 
-  valorant: {
-    clientId: optional('RIOT_CLIENT_ID', ''),
-    clientSecret: optional('RIOT_CLIENT_SECRET', ''),
-    apiKey: optional('RIOT_API_KEY', ''),
-
-    redirectUri: optional('RIOT_RSO_REDIRECT', 'https://api.arkenbot.app/valorant/rso/callback'),
-    get isConfigured(): boolean {
-      return Boolean(process.env.RIOT_CLIENT_ID && process.env.RIOT_CLIENT_SECRET && process.env.RIOT_API_KEY);
-    },
-  },
-
   cookie: {
     name: optional('SESSION_COOKIE_NAME', 'arken_session'),
     domain: optional('SESSION_COOKIE_DOMAIN') || undefined,
