@@ -9,10 +9,10 @@
   },
   "dependencies": {
     "@arkenbot/shared": "workspace:*",
-    "@lezer/common": "^1.5.5",
-    "@lezer/python": "^1.1.19",
-    "acorn": "^8.19.0",
-    "prettier": "^3.10.1"
+    "@lezer/common": "^1.5.7",
+    "@lezer/python": "^1.1.22",
+    "acorn": "^8.19.2",
+    "prettier": "^3.10.3"
   },
   "peerDependencies": {
     "@arkenbot/addon-sdk": "*"
