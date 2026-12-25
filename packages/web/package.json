@@ -14,7 +14,7 @@
     "@hookform/resolvers": "^7.0.7",
     "@sentry/node": "^11.15.0",
     "@tanstack/react-query": "^5.108.1",
-    "axios": "^1.21.1",
+    "axios": "^1.22.0",
     "clsx": "^2.1.1",
     "lucide-react": "^1.77.0",
     "next": "^16.4.6",
