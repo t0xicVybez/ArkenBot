@@ -92,6 +92,7 @@ describe('minecraft ping', () => {
   it('sends the typed hostname and reads a split reply', async () => {
     const status = await javaPing('127.0.0.1', (server.address() as AddressInfo).port, 'play.example.com');
     expect(status).toMatchObject({ motd: 'Hello there', version: '1.21', online: 2, max: 20, sample: ['Steve'] });
-    expect(received.includes('play.example.com')).toBe(true);
+    // Length, packet ID, protocol and name length take one byte each.
+    expect(received.subarray(4, 4 + received[3]).toString()).toBe('play.example.com');
   });
 });
