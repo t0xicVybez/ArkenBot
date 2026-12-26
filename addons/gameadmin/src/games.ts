@@ -1,6 +1,7 @@
 /**
  * The games module of the gameadmin addon.
  */
+import { hostForUrl, resolvePublicHost } from '@arkenbot/shared/net';
 import { sourceRconCommand } from './rcon/source.js';
 import { webRconCommand } from './rcon/webrcon.js';
 import { telnetCommand } from './rcon/telnet.js';
@@ -107,7 +108,7 @@ export const GAMES: Record<string, GameDef> = {
 
 export const GAME_CHOICES = Object.values(GAMES).map((g) => ({ name: g.label, value: g.id }));
 
-export function runGameCommand(
+export async function runGameCommand(
   game: string,
   host: string,
   port: number,
@@ -116,9 +117,11 @@ export function runGameCommand(
 ): Promise<string> {
   const def = GAMES[game];
   if (!def) throw new Error(`Unknown game: ${game}`);
+  // Connect to the checked address so DNS cannot redirect the password elsewhere.
+  const address = await resolvePublicHost(host);
   switch (def.transport) {
-    case 'webrcon': return webRconCommand(host, port, password, command);
-    case 'telnet': return telnetCommand(host, port, password, command);
-    default: return sourceRconCommand(host, port, password, command);
+    case 'webrcon': return webRconCommand(hostForUrl(address), port, password, command);
+    case 'telnet': return telnetCommand(address, port, password, command);
+    default: return sourceRconCommand(address, port, password, command);
   }
 }

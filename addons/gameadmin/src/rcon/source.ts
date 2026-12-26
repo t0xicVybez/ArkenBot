@@ -68,7 +68,7 @@ function sourceRconOnce(
       socket.write(encode(SERVERDATA_EXECCOMMAND, SERVERDATA_AUTH, password));
     });
 
-    socket.on('data', (chunk) => {
+    socket.on('data', (chunk: Buffer) => {
       buffer = Buffer.concat([buffer, chunk]);
 
       while (buffer.length >= 4) {

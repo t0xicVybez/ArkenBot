@@ -13,7 +13,25 @@ import { getGuildSettings } from '../../utils/settings.js';
 import { notifyActionFailure } from '../../utils/permissionAlert.js';
 import { runRedditAlerts } from '../streamAlerts/RedditAlerts.js';
 import RSSParser from 'rss-parser';
+import { safeRequest } from '@arkenbot/shared/net';
 import type { BotClient } from '../../client.js';
+
+/** Feed URLs are typed by server admins, so they go through the address check. */
+async function fetchFeed(parser: RSSParser, url: string) {
+  const res = await safeRequest(url, {
+    headers: { 'User-Agent': 'rss-parser', Accept: 'application/rss+xml' },
+    timeoutMs: 15_000,
+  });
+  if (res.status >= 300) throw new Error(`Feed responded ${res.status}`);
+  const charset = /charset=["']?([\w-]+)/i.exec(res.headers['content-type'] ?? '')?.[1];
+  let decoder: TextDecoder;
+  try {
+    decoder = new TextDecoder(charset ?? 'utf-8');
+  } catch {
+    decoder = new TextDecoder();
+  }
+  return parser.parseString(decoder.decode(res.body));
+}
 
 export async function runStreamAlerts(client: BotClient): Promise<void> {
   const twitchClientId = process.env.TWITCH_CLIENT_ID;
@@ -156,7 +174,7 @@ async function processStreamAlert(
 
     } else if (alert.platform === 'rss') {
 
-      const feed = await rssParser.parseURL(alert.channelUsername).catch(swallow);
+      const feed = await fetchFeed(rssParser, alert.channelUsername).catch(swallow);
       if (!feed) return;
 
       const latestItem = feed.items?.[0];
