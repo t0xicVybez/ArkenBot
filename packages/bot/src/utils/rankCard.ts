@@ -5,6 +5,7 @@
  * stats) is drawn onto a canvas and sent as an image attachment. `@napi-rs/canvas`
  * is a fast, native 2D canvas with the same API as the browser's.
  */
+import { safeRequest } from '@arkenbot/shared/net';
 import { createCanvas, loadImage } from '@napi-rs/canvas';
 
 export interface RankCardOptions {
@@ -51,7 +52,9 @@ export async function generateRankCard(options: RankCardOptions): Promise<Buffer
 
   if (options.backgroundUrl) {
     try {
-      const bg = await loadImage(options.backgroundUrl);
+      const res = await safeRequest(options.backgroundUrl, { maxBytes: 8 * 1024 * 1024 });
+      if (res.status >= 300) throw new Error(`Background responded ${res.status}`);
+      const bg = await loadImage(res.body);
       ctx.drawImage(bg, 0, 0, W, H);
 
       ctx.fillStyle = 'rgba(0,0,0,0.55)';

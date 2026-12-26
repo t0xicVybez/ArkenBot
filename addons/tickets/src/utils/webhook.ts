@@ -2,20 +2,26 @@
  * webhook helpers for the tickets addon.
  */
 import { createHmac } from 'crypto';
+import { safeRequest } from '@arkenbot/shared/net';
 
 const TIMEOUT_MS = 10_000;
 const RETRY_DELAY_MS = 2_000;
 
-async function postOnce(url: string, body: string, secret: string | undefined, event: string): Promise<Response> {
-  const ctrl = new AbortController();
-  const timeout = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
-  try {
-    const headers: Record<string, string> = { 'Content-Type': 'application/json', 'X-ArkenBot-Event': event };
-    if (secret) headers['X-ArkenBot-Signature'] = `sha256=${createHmac('sha256', secret).update(body).digest('hex')}`;
-    return await fetch(url, { method: 'POST', signal: ctrl.signal, headers, body });
-  } finally {
-    clearTimeout(timeout);
-  }
+interface Posted {
+  ok: boolean;
+  status: number;
+}
+
+/** Webhook URLs are typed by server admins, so they go through the address check. */
+async function postOnce(url: string, body: string, secret: string | undefined, event: string): Promise<Posted> {
+  const headers: Record<string, string> = {
+    'Content-Type': 'application/json',
+    'Content-Length': String(Buffer.byteLength(body)),
+    'X-ArkenBot-Event': event,
+  };
+  if (secret) headers['X-ArkenBot-Signature'] = `sha256=${createHmac('sha256', secret).update(body).digest('hex')}`;
+  const res = await safeRequest(url, { method: 'POST', headers, body, timeoutMs: TIMEOUT_MS, maxBytes: 64 * 1024 });
+  return { ok: res.status >= 200 && res.status < 300, status: res.status };
 }
 
 /**
@@ -33,7 +39,7 @@ export async function fireWebhook(url: string, payload: object, secret?: string)
   const body = JSON.stringify(payload);
   const event = (payload as { event?: string }).event ?? 'unknown';
 
-  let res: Response;
+  let res: Posted;
   try {
     res = await postOnce(url, body, secret, event);
     if (res.ok) return;

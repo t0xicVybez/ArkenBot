@@ -22,6 +22,7 @@ import { redis } from '../redis.js';
 import { logger, swallow} from '../logger.js';
 import { ensureGuildExists } from '../utils/settings.js';
 import { PromotionModule } from '../modules/promotion/PromotionModule.js';
+import { testRegex } from '@arkenbot/shared/regex';
 
 const cooldownMap = new Map<string, number>();
 
@@ -30,6 +31,10 @@ const ensuredGuilds = new Set<string>();
 const msgRateTracker = new Map<string, number[]>();
 
 const slowmodeActive = new Map<string, NodeJS.Timeout>();
+
+// Auto-response patterns that ran out of time, skipped until the stored time.
+const slowPatterns = new Map<string, number>();
+const SLOW_PATTERN_PAUSE_MS = 10 * 60 * 1000;
 
 setInterval(() => {
   const now = Date.now();
@@ -116,14 +121,14 @@ async function checkAutoResponses(message: Message): Promise<void> {
     if (row.ignoredRoles.length > 0 && row.ignoredRoles.some((r) => memberRoleIds.includes(r))) continue;
     if (row.requiredRoles.length > 0 && !row.requiredRoles.some((r) => memberRoleIds.includes(r))) continue;
 
-    let matches = false;
-    try {
-      matches = new RegExp(row.pattern, row.flags).test(message.content);
-    } catch {
-
-      continue;
+    const key = `${row.id}:${row.flags}:${row.pattern}`;
+    if ((slowPatterns.get(key) ?? 0) > Date.now()) continue;
+    const result = testRegex(row.pattern, row.flags, message.content);
+    if (result === 'timeout') {
+      slowPatterns.set(key, Date.now() + SLOW_PATTERN_PAUSE_MS);
+      logger.warn({ guildId, autoResponseId: row.id }, 'Auto-response pattern timed out; pausing it');
     }
-    if (!matches) continue;
+    if (result !== 'match') continue;
 
     if (row.deleteMessage) await message.delete().catch(swallow);
 
