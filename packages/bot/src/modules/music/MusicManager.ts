@@ -5,6 +5,7 @@
  * and tearing it down when playback ends or the channel empties. A `Track` is a
  * single resolved song (title, URL, requester, duration).
  */
+import { isYouTubeUrl } from './youtubeUrl.js';
 import {
   type Guild,
   type VoiceBasedChannel,
@@ -47,7 +48,6 @@ export interface Track {
   requestedBy: User;
 }
 
-const YT_URL_RE = /^https?:\/\/(www\.)?(youtube\.com|youtu\.be)/;
 
 /** Format a duration in seconds as m:ss (or h:mm:ss). */
 function fmtSecs(s: number): string {
@@ -55,6 +55,9 @@ function fmtSecs(s: number): string {
   const mm = hr ? String(min).padStart(2, '0') : String(min);
   return (hr ? `${hr}:` : '') + `${mm}:${String(sec).padStart(2, '0')}`;
 }
+
+// The generic extractor fetches any page, including private addresses.
+const NO_GENERIC = ['--use-extractors', 'default,-generic'];
 
 /**
  * Resolve a track from a URL or a search query using yt-dlp.
@@ -66,13 +69,13 @@ function fmtSecs(s: number): string {
  * timeout so a hung process can't wedge the command.
  */
 function resolveTrackInfo(query: string): Promise<{ title: string; url: string; duration?: string; thumbnail?: string }> {
-  const isUrl = YT_URL_RE.test(query);
+  const isUrl = isYouTubeUrl(query);
   // Search a few results and skip live streams (the top "lofi hip hop" hit is a
   // 24/7 live feed, which can't be streamed to a voice channel) so a plain
   // query resolves to a normal, playable video. A direct URL is resolved as-is
   // and rejected below if it turns out to be live.
   const target = isUrl ? query : `ytsearch5:${query}`;
-  const args = ['--dump-json', '--no-warnings', '--skip-download'];
+  const args = ['--dump-json', '--no-warnings', '--skip-download', ...NO_GENERIC];
   if (isUrl) args.push('--no-playlist');
   else args.push('--match-filter', '!is_live');
   if (process.env.YOUTUBE_COOKIES_FILE) args.push('--cookies', process.env.YOUTUBE_COOKIES_FILE);
@@ -122,6 +125,7 @@ function createAudioStream(videoUrl: string): AudioStream {
     '-o', '-',
     '--quiet',
     '--no-warnings',
+    ...NO_GENERIC,
   ];
   if (process.env.YOUTUBE_COOKIES_FILE) {
     ytdlpArgs.push('--cookies', process.env.YOUTUBE_COOKIES_FILE);

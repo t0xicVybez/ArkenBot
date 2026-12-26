@@ -10,8 +10,7 @@
   "dependencies": {
     "@arkenbot/addon-sdk": "workspace:*",
     "@arkenbot/shared": "workspace:*",
-    "@t0xicvybez/gamequery": "^0.5.5",
-    "minecraft-server-util": "^5.4.4"
+    "@t0xicvybez/gamequery": "^0.5.5"
   },
   "peerDependencies": {
     "discord.js": "^14.0.0"

@@ -5,6 +5,7 @@ import type { FastifyInstance } from 'fastify';
 import { sub, pub } from '../redis.js';
 import { config } from '../config.js';
 import { SessionService } from '../services/SessionService.js';
+import { allowedGuildIds } from '../utils/socketAccess.js';
 
 interface WebSocket {
   readyState: number;
@@ -22,6 +23,9 @@ interface WSClient {
 }
 
 const clients = new Map<string, WSClient>();
+
+/** How often an open socket's session and permissions are checked again. */
+const RECHECK_MS = 60_000;
 
 export async function setupWebSocket(server: FastifyInstance): Promise<void> {
   await sub.subscribe('bot:events');
@@ -83,6 +87,37 @@ export async function setupWebSocket(server: FastifyInstance): Promise<void> {
     socket.send(JSON.stringify({ type: 'auth:success', userId: user.id }));
     logger.debug(`WebSocket authenticated: ${user.username}`);
 
+    let requested: unknown = [];
+    let version = 0;
+
+    // Only the latest subscription or re-check is applied.
+    const applySubscriptions = async (): Promise<boolean> => {
+      const mine = ++version;
+      const allowed = await allowedGuildIds(user.id, requested, client!.isStaff);
+      if (mine !== version) return false;
+      client!.guildIds = allowed;
+      return true;
+    };
+
+    const recheck = async () => {
+      const session = await prisma.userSession.findUnique({ where: { id: resolved.sessionId } });
+      const current = await prisma.portalUser.findUnique({ where: { id: user.id } });
+      if (!session || session.revokedAt || session.expiresAt < new Date() || !current) {
+        clients.delete(clientId);
+        socket.close();
+        return;
+      }
+      client!.isStaff = current.isStaff || current.isBotOwner;
+      await applySubscriptions();
+    };
+    const recheckTimer = setInterval(() => {
+      recheck().catch((err) => {
+        logger.error({ err }, 'WebSocket re-check failed');
+        client!.guildIds = new Set();
+        client!.isStaff = false;
+      });
+    }, RECHECK_MS);
+
     socket.on('message', async (raw: { toString(): string }) => {
       try {
         const msg = JSON.parse(raw.toString()) as {
@@ -91,8 +126,12 @@ export async function setupWebSocket(server: FastifyInstance): Promise<void> {
         };
 
         if (msg.type === 'subscribe:guilds' && client) {
-          client.guildIds = new Set(msg.guildIds ?? []);
-          socket.send(JSON.stringify({ type: 'subscribed', guildIds: [...client.guildIds] }));
+          // Drop the old subscriptions while the new list is being checked.
+          client.guildIds = new Set();
+          requested = msg.guildIds;
+          if (await applySubscriptions()) {
+            socket.send(JSON.stringify({ type: 'subscribed', guildIds: [...client.guildIds] }));
+          }
         } else if (msg.type === 'ping') {
           socket.send(JSON.stringify({ type: 'pong' }));
         }
@@ -102,12 +141,14 @@ export async function setupWebSocket(server: FastifyInstance): Promise<void> {
     });
 
     socket.on('close', () => {
+      clearInterval(recheckTimer);
       clients.delete(clientId);
       logger.debug(`WebSocket client disconnected: ${clientId}`);
     });
 
     socket.on('error', (err: Error) => {
       logger.error({ err }, 'WebSocket error');
+      clearInterval(recheckTimer);
       clients.delete(clientId);
     });
   });
