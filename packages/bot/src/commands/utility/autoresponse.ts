@@ -1,4 +1,5 @@
 
+import { MAX_PATTERN_LENGTH, testRegex } from '@arkenbot/shared/regex';
 import {
   SlashCommandBuilder,
   EmbedBuilder,
@@ -72,9 +73,8 @@ const command: BotCommand = {
       const embedColor  = interaction.options.getString('embed_color');
       const deleteMsg   = interaction.options.getBoolean('delete_message') ?? false;
 
-      try {
-        new RegExp(pattern, flags);
-      } catch {
+      const check = testRegex(pattern, flags, `${'a'.repeat(50)}!`);
+      if (pattern.length > MAX_PATTERN_LENGTH || check === 'invalid' || check === 'timeout') {
         await interaction.editReply({
           embeds: [errorEmbed(t('cmd.autoresponse.invalidRegexTitle', loc), t('cmd.autoresponse.invalidRegex', loc, { pattern, flags }))],
         });

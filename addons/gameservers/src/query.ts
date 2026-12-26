@@ -2,7 +2,10 @@
  * The query module of the gameservers addon.
  */
 import { GameQuery, type Result } from '@t0xicvybez/gamequery';
-import { status as mcJavaStatus } from 'minecraft-server-util';
+import { resolveSrv } from 'node:dns/promises';
+import { isIP } from 'node:net';
+import { BlockedAddressError, hostForUrl, resolvePublicHost } from '@arkenbot/shared/net';
+import { javaPing } from './mcping.js';
 import type { QueryAuth, QueryResult, ServerStatus } from './types.js';
 
 export interface GameInfo {
@@ -109,27 +112,28 @@ function classifyError(err: unknown): string {
   return msg.split('\n')[0].slice(0, 200);
 }
 
-async function queryMinecraft(host: string, port: number): Promise<ServerStatus> {
-  const isIp = /^\d+\.\d+\.\d+\.\d+$/.test(host);
+async function queryMinecraft(host: string, address: string, port: number): Promise<ServerStatus> {
+  let target = { host, address, port };
   try {
-    const result = await mcJavaStatus(host, port, { timeout: 8000, enableSRV: !isIp });
-    const playerList = (result.players.sample ?? [])
-      .map((p: { name: string }) => p.name)
-      .filter(Boolean);
+    const [srv] = isIP(host) ? [] : await resolveSrv(`_minecraft._tcp.${host}`).catch(() => []);
+    // An SRV record can point anywhere, so its target is checked too.
+    if (srv) target = { host: srv.name, address: await resolvePublicHost(srv.name), port: srv.port };
+    const result = await javaPing(target.address, target.port, target.host);
     return {
       online: true,
-      serverName: result.motd.clean || host,
-      map: `Java ${result.version.name}`,
-      players: result.players.online,
-      maxPlayers: result.players.max,
-      playerList,
+      serverName: result.motd || host,
+      map: `Java ${result.version}`,
+      players: result.online,
+      maxPlayers: result.max,
+      playerList: result.sample,
       bots: 0,
-      ping: result.roundTripLatency,
+      ping: result.latency,
       password: false,
-      connect: port === 25565 ? host : `${host}:${port}`,
+      connect: target.port === 25565 ? host : `${host}:${target.port}`,
     };
-  } catch {
-    return queryGameQuery('minecraft', host, port);
+  } catch (err) {
+    if (err instanceof BlockedAddressError) return { online: false, error: err.message };
+    return queryGameQuery('minecraft', host, address, port);
   }
 }
 
@@ -152,13 +156,14 @@ function toStatus(result: Result, host: string, connectPort: number): QueryResul
 async function queryGameQuery(
   protocol: string,
   host: string,
+  address: string,
   port: number,
   options: Record<string, unknown> = {},
   connectPort: number = port,
 ): Promise<ServerStatus> {
   try {
     const results = await new GameQuery(QUERY_TIMEOUT_MS, QUERY_RETRIES)
-      .addServer(protocol, `${host}:${port}`, null, options)
+      .addServer(protocol, `${hostForUrl(address)}:${port}`, null, options)
       .process();
 
     const result = results[0];
@@ -171,15 +176,15 @@ async function queryGameQuery(
   }
 }
 
-async function queryPalworld(host: string, gamePort: number, auth: QueryAuth): Promise<ServerStatus> {
+async function queryPalworld(host: string, address: string, gamePort: number, auth: QueryAuth): Promise<ServerStatus> {
   const restPort = auth.queryPort ?? PALWORLD_REST_PORT;
-  const base = `http://${host}:${restPort}/v1/api`;
+  const base = `http://${hostForUrl(address)}:${restPort}/v1/api`;
   const headers = {
     Authorization: `Basic ${Buffer.from(`admin:${auth.password}`).toString('base64')}`,
   };
 
   const get = async <T>(path: string): Promise<T> => {
-    const res = await fetch(`${base}${path}`, { headers, signal: AbortSignal.timeout(8000) });
+    const res = await fetch(`${base}${path}`, { headers, redirect: 'error', signal: AbortSignal.timeout(8000) });
     if (res.status === 401 || res.status === 403) throw new UnauthorizedError();
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     return res.json() as Promise<T>;
@@ -229,6 +234,13 @@ export async function queryServer(
 
   const connectPort = port === undefined ? (gameInfo?.gamePort ?? resolvedPort) : resolvedPort;
 
+  let address: string;
+  try {
+    address = await resolvePublicHost(host);
+  } catch (err) {
+    return { online: false, error: err instanceof BlockedAddressError ? err.message : classifyError(err) };
+  }
+
   if (game === 'palworld') {
     if (!auth) {
       return {
@@ -238,14 +250,14 @@ export async function queryServer(
           'Enable `RESTAPIEnabled=True` in PalWorldSettings.ini and re-add the server.',
       };
     }
-    return queryPalworld(host, resolvedPort, auth);
+    return queryPalworld(host, address, resolvedPort, auth);
   }
 
   if (game === 'terraria') {
-    return queryGameQuery('terraria', host, resolvedPort, auth?.password ? { token: auth.password } : {}, connectPort);
+    return queryGameQuery('terraria', host, address, resolvedPort, auth?.password ? { token: auth.password } : {}, connectPort);
   }
 
-  if (game === 'minecraft') return queryMinecraft(host, resolvedPort);
+  if (game === 'minecraft') return queryMinecraft(host, address, resolvedPort);
 
-  return queryGameQuery(gameInfo?.protocol ?? 'source', host, resolvedPort, {}, connectPort);
+  return queryGameQuery(gameInfo?.protocol ?? 'source', host, address, resolvedPort, {}, connectPort);
 }
