@@ -16,7 +16,7 @@
     "discord.js": "^14.0.0"
   },
   "devDependencies": {
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "discord.js": "^14.28.1",
     "typescript": "^5.9.3"
   }
